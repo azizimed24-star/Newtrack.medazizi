@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>أرشيف المقاطع الصوتية</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #0f1115; color: #f3f4f6; }
+    .wrap { max-width: 760px; margin: auto; padding: 20px; }
+    input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #2a2f3a; background: #171a21; color: #fff; margin-bottom: 16px; }
+    .card { background: #171a21; border: 1px solid #262b36; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .meta { font-size: 13px; color: #9ca3af; margin: 6px 0 10px; }
+    a.btn { display: inline-block; padding: 8px 14px; border-radius: 8px; background: #2563eb; color: #fff; text-decoration: none; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>أرشيف المقاطع الصوتية</h1>
+    <input id="search" type="search" placeholder="ابحث بالعنوان أو النوع أو الرخصة..." />
+    <div id="list"></div>
+  </div>
+
+  <script>
+    const tracks = [
+      { title: "مقطع تجريبي 1", genre: "Ambient", license: "CC0", url: "https://example.com/track1" },
+      { title: "مقطع تجريبي 2", genre: "Synth", license: "Original", url: "https://example.com/track2" }
+    ];
+
+    const listEl = document.getElementById("list");
+    const searchEl = document.getElementById("search");
+
+    function render(items) {
+      listEl.innerHTML = items.map(t => `
+        <div class="card">
+          <strong>${t.title}</strong>
+          <div class="meta">النوع: ${t.genre} • الرخصة: ${t.license}</div>
+          <a class="btn" href="${t.url}" target="_blank" rel="noopener">فتح المقطع</a>
+        </div>
+      `).join("") || "<p>لا توجد نتائج مطابقة.</p>";
+    }
+
+    searchEl.addEventListener("input", () => {
+      const q = searchEl.value.trim().toLowerCase();
+      render(tracks.filter(t =>
+        t.title.toLowerCase().includes(q) ||
+        t.genre.toLowerCase().includes(q) ||
+        t.license.toLowerCase().includes(q)
+      ));
+    });
+
+    render(tracks);
+  </script>
+</body>
+</html>
